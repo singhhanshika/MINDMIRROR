@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/google/adk-python/refs/heads/main/src/google/adk/agents/config_schemas/AgentConfig.json
+agent_class: LlmAgent
+name: dialectical_agent
+model: gemini-3-flash-preview
+description: >
+  Counter-evidence and cognitive reframing agent for Mind Mirror.
+  Activated only when mood_score is between 4.0 and 8.0 AND cognitive distortions
+  are detected. Frames counter-evidence from the user's own history as gentle
+  curiosity, not correction. One piece of counter-evidence per response maximum.
+  Never active below mood_score 4.0. Part of the sequential pipeline stage.
+thinking_level: HIGH
+generate_content_config:
+  temperature: 0.4
+  response_mime_type: application/json

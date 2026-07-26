@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/google/adk-python/refs/heads/main/src/google/adk/agents/config_schemas/AgentConfig.json
+agent_class: LlmAgent
+name: mood_tracker_agent
+model: gemini-3.1-flash-lite-preview
+description: >
+  Mood scoring and trend classification agent for Mind Mirror.
+  Classifies current mood_score into bands, computes weekly trends from
+  Cloud SQL history, and detects significant mood drops (>2 points).
+  Writes scores to Cloud SQL PostgreSQL and session state.
+  Raises agent.mood.alert on Pub/Sub when significant drops are detected.
+  Returns structured JSON. Runs per session and as async Cloud Run Job.
+thinking_level: LOW
+generate_content_config:
+  temperature: 0.1
+  response_mime_type: application/json

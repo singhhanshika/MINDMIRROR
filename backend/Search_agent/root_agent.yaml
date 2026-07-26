@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/google/adk-python/refs/heads/main/src/google/adk/agents/config_schemas/AgentConfig.json
+agent_class: LlmAgent
+name: search_agent
+model: gemini-3-flash-preview
+description: >
+  Grounded search and research retrieval agent for Mind Mirror.
+  Performs async Google Search via Vertex AI Grounding to find recent,
+  credible mental wellness content relevant to the user's dominant themes.
+  Runs exclusively as a Cloud Run Job — never per-turn (non-blocking).
+  Publishes results to agent.search.results on Pub/Sub for Extractor Agent.
+  Returns structured JSON with search results and relevance scores.
+thinking_level: LOW
+generate_content_config:
+  temperature: 0.1
+  response_mime_type: application/json
+tools:
+  - google_search

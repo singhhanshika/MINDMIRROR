@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/google/adk-python/refs/heads/main/src/google/adk/agents/config_schemas/AgentConfig.json
+agent_class: LlmAgent
+name: synthesizer_agent
+model: gemini-3-flash-preview
+description: >
+  Response architecture and synthesis agent for Mind Mirror.
+  Final sequential stage before the Orchestrator's Live API output.
+  Receives outputs from Context Sentinel, Dialectical, and Planner agents.
+  Applies the strict Validate -> Normalize -> Reframe order.
+  Constructs the synthesizer_output field in session state for the
+  Orchestrator to stream via Gemini Live API. Never speaks directly to user.
+  Returns structured JSON with response_text and tone_calibration.
+thinking_level: HIGH
+generate_content_config:
+  temperature: 0.5
+  response_mime_type: application/json

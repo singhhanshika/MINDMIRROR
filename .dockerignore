@@ -1,0 +1,14 @@
+**/.env
+**/.env.*
+!**/.env.example
+**/node_modules
+frontend/dist
+backend/client
+**/__pycache__
+**/*.pyc
+**/.venv
+**/venv
+*.zip
+.git
+.github
+.DS_Store

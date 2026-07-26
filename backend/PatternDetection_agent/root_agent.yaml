@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/google/adk-python/refs/heads/main/src/google/adk/agents/config_schemas/AgentConfig.json
+agent_class: LlmAgent
+name: pattern_detection_agent
+model: gemini-3-flash-preview
+description: >
+  Deep behavioral pattern analysis agent for Mind Mirror.
+  Runs as a daily async Cloud Run Job, not per-turn.
+  Identifies recurring triggers, emotional themes, and behavioral patterns
+  from historical Cloud SQL mood data and Firestore session summaries.
+  Publishes to agent.patterns.new or agent.patterns.resurfaced on Pub/Sub.
+  Returns structured JSON with detected patterns and confidence scores.
+thinking_level: HIGH
+generate_content_config:
+  temperature: 0.2
+  response_mime_type: application/json

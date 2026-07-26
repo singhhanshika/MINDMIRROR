@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/google/adk-python/refs/heads/main/src/google/adk/agents/config_schemas/AgentConfig.json
+agent_class: LlmAgent
+name: context_sentinel_agent
+model: gemini-3-flash-preview
+description: >
+  Long-term memory retrieval and personalization agent for Mind Mirror.
+  Retrieves relevant memories from Firestore, Vertex AI Vector Search,
+  and Vertex AI Memory Bank using semantic similarity (text-embedding-004).
+  Surfaces named entities, coping strategies, recurring triggers, and
+  breakthrough moments from prior sessions. Returns structured JSON only.
+  Invoked once per session open, after parallel real-time agents.
+thinking_level: LOW
+generate_content_config:
+  temperature: 0.2
+  response_mime_type: application/json
