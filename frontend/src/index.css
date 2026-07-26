@@ -166,6 +166,27 @@ html, body {
 .animate-float { animation: float-gentle 6s ease-in-out infinite; }
 .animate-breathe { animation: breathe-scale 4s ease-in-out infinite; }
 
+.companion-visual {
+  width: clamp(210px, 28vh, 320px);
+  height: clamp(210px, 28vh, 320px);
+  flex: 0 0 auto;
+}
+
+.message-composer {
+  scroll-margin-block: 1rem;
+}
+
+@media (max-height: 820px) {
+  .companion-visual {
+    width: 210px;
+    height: 210px;
+  }
+
+  .live-companion-stage {
+    min-height: 210px;
+  }
+}
+
 .ripple-ring {
   position: absolute; border-radius: 50%;
   border: 1px solid rgba(103,200,255,0.40);

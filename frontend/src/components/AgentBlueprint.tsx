@@ -63,7 +63,7 @@ export default function AgentBlueprint() {
       initial={{ opacity: 0, x: 20 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ delay: 0.26 }}
-      className="glass-card rounded-[28px] px-5 py-5 overflow-hidden"
+      className="glass-card min-h-fit flex-shrink-0 rounded-[28px] px-5 py-5 overflow-hidden"
       aria-labelledby="agent-blueprint-title"
     >
       <div className="flex items-start justify-between gap-3">

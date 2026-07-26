@@ -97,14 +97,14 @@ function App() {
         {/* Three-column layout — sidebar logo, hero greeting, and top-right icons all share the same top edge */}
         <div
           className="flex-1 grid gap-4 px-6 pt-5 pb-4 min-h-0"
-          style={{ gridTemplateColumns: '18% 56% 26%' }}
+          style={{ gridTemplateColumns: 'minmax(220px, 18%) minmax(0, 1fr) minmax(320px, 26%)' }}
         >
           <div className="h-full min-h-0 overflow-hidden">
             <LeftNav active={activeView} onNavigate={setActiveView} />
           </div>
           {activeView === 'session' ? (
             <>
-              <div className="h-full min-h-0"><CenterPanel /></div>
+              <div className="h-full min-h-0 overflow-hidden"><CenterPanel /></div>
               <div className="h-full min-h-0 overflow-hidden"><RightPanel /></div>
             </>
           ) : (

@@ -259,7 +259,7 @@ export default function AICompanion({ state, mouseX, mouseY }: Props) {
   }, [state, mouseX, mouseY]);
 
   return (
-    <div className="relative flex items-center justify-center" style={{ width: 320, height: 320 }}>
+    <div className="companion-visual relative flex items-center justify-center">
       {/* Water ripple base */}
       <div className="absolute" style={{ width: 160, height: 36, bottom: 34, left: '50%', transform: 'translateX(-50%)' }}>
         <div className="ripple-ring" style={{ width: 160, height: 36, bottom: 0, left: 0 }} />
@@ -284,7 +284,7 @@ export default function AICompanion({ state, mouseX, mouseY }: Props) {
         />
       ))}
 
-      <canvas ref={canvasRef} className="animate-companion" style={{ width: 320, height: 320, position: 'relative', zIndex: 1 }} />
+      <canvas ref={canvasRef} className="animate-companion" style={{ width: '100%', height: '100%', position: 'relative', zIndex: 1 }} />
     </div>
   );
 }

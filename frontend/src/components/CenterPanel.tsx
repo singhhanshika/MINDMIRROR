@@ -36,6 +36,8 @@ export default function CenterPanel() {
   const [mousePos, setMousePos] = useState<{ x: number; y: number } | undefined>(undefined);
   const chatEndRef = useRef<HTMLDivElement>(null);
   const previewRef = useRef<HTMLVideoElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const composerRef = useRef<HTMLDivElement>(null);
   const showCameraPreview: boolean = false;
 
   // Companion state now reflects the *real* connection: speaking while Gemini's
@@ -67,6 +69,11 @@ export default function CenterPanel() {
     setInput('');
   };
 
+  const focusComposer = () => {
+    composerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    window.setTimeout(() => inputRef.current?.focus(), 120);
+  };
+
   const handleEndSession = () => {
     stopCamera();
     disconnect();
@@ -86,13 +93,13 @@ export default function CenterPanel() {
   };
 
   return (
-    <div className="h-full flex flex-col items-center justify-between py-1 px-4 relative">
+    <div className="h-full min-h-0 flex flex-col items-center gap-2 overflow-y-auto overscroll-contain py-1 px-4 pr-3 relative">
       {/* Greeting — flush with the sidebar logo and the top-right icon cluster */}
       <motion.div
         initial={{ opacity: 0, y: -15 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, ease: [0.4, 0, 0.2, 1] }}
-        className="w-full text-left mb-1"
+        className="w-full text-left mb-1 flex-shrink-0"
       >
         <p className="text-xl text-white font-light flex items-center gap-2">
           Good Afternoon, Anshika <span aria-hidden>🌿</span>
@@ -105,7 +112,7 @@ export default function CenterPanel() {
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 0.2, ease: [0.4, 0, 0.2, 1] }}
-        className="text-center mt-1"
+        className="text-center mt-1 flex-shrink-0"
       >
         <div className="flex items-center justify-center gap-3 mb-2">
           <h1 className="text-2xl font-light text-white tracking-wide">Live Awareness</h1>
@@ -141,7 +148,7 @@ export default function CenterPanel() {
         initial={{ opacity: 0, scale: 0.85 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 1.1, delay: 0.4, ease: [0.34, 1.56, 0.64, 1] }}
-        className="flex-1 flex items-center justify-center w-full"
+        className="live-companion-stage min-h-[210px] flex-1 flex items-center justify-center w-full"
       >
         <AICompanion state={companionState} mouseX={mousePos?.x} mouseY={mousePos?.y} />
       </motion.div>
@@ -151,7 +158,7 @@ export default function CenterPanel() {
         initial={{ opacity: 0, y: 15 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 0.5, ease: [0.4, 0, 0.2, 1] }}
-        className="flex gap-2.5 mb-4"
+        className="flex flex-wrap justify-center gap-2.5 mb-2 flex-shrink-0"
       >
         {statusPills.map((pill, i) => {
           const Icon = pill.icon;
@@ -187,7 +194,7 @@ export default function CenterPanel() {
       </motion.div>
 
       {(transcript.length > 0 || assistantThinking) && (
-        <div className="glass-card w-full max-w-2xl max-h-32 overflow-y-auto rounded-2xl px-4 py-3 mb-3" aria-live="polite">
+        <div className="glass-card w-full max-w-2xl max-h-32 overflow-y-auto rounded-2xl px-4 py-3 mb-2 flex-shrink-0" aria-live="polite">
           <div className="space-y-2">
             {transcript.slice(-6).map((message, index) => (
               <div
@@ -213,22 +220,25 @@ export default function CenterPanel() {
 
       {/* Feeling prompt + text input */}
       <motion.div
+        ref={composerRef}
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 0.6, ease: [0.4, 0, 0.2, 1] }}
-        className="w-full max-w-xl mb-3"
+        className="message-composer relative z-20 w-full max-w-xl mb-2 flex-shrink-0"
       >
         <p className="text-lg text-white font-light text-center">How are you feeling right now?</p>
         <p className="text-[12px] text-cyan-200/35 font-light text-center mt-1 mb-4">You can speak, type or share how you feel.</p>
 
-        <div className="glass-input rounded-[2rem] px-5 py-3 w-full flex items-center gap-3">
+        <div className="glass-input rounded-[2rem] px-5 py-3 w-full flex items-center gap-3 pointer-events-auto focus-within:border-cyan-200/40">
           <input
+            ref={inputRef}
             type="text"
             value={input}
             onChange={e => setInput(e.target.value)}
             onKeyDown={e => { if (e.key === 'Enter') handleSend(); }}
             placeholder="Type your thoughts..."
-            className="flex-1 bg-transparent text-white placeholder:text-cyan-200/30 text-sm font-light outline-none"
+            aria-label="Message Mind Mirror"
+            className="min-w-0 flex-1 bg-transparent text-white placeholder:text-cyan-200/30 text-sm font-light outline-none"
           />
           <motion.button
             onClick={handleSend}
@@ -251,7 +261,7 @@ export default function CenterPanel() {
         initial={{ opacity: 0, y: 25 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 0.7, ease: [0.4, 0, 0.2, 1] }}
-        className="glass-dock rounded-[2rem] px-5 py-3 flex items-center gap-3 mb-3"
+        className="glass-dock rounded-[2rem] px-5 py-3 flex flex-wrap items-center justify-center gap-3 mb-2 flex-shrink-0"
       >
         <div className="relative">
           {showCameraPreview && cameraOn && (
@@ -325,7 +335,7 @@ export default function CenterPanel() {
         </div>
 
         <DockBtn icon={AudioLines} label="Audio" status={isAiSpeaking ? 'Speaking' : 'On'} />
-        <DockBtn icon={Keyboard} label="Text" status="Type" onClick={() => document.querySelector<HTMLInputElement>('input[placeholder="Type your thoughts..."]')?.focus()} />
+        <DockBtn icon={Keyboard} label="Text" status="Type" onClick={focusComposer} />
         <DockBtn icon={PhoneOff} label="End Session" status="Stop" danger onClick={handleEndSession} />
       </motion.div>
 
@@ -415,7 +425,7 @@ export default function CenterPanel() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 0.8, ease: [0.4, 0, 0.2, 1] }}
-        className="w-full max-w-2xl"
+        className="w-full max-w-2xl flex-shrink-0 pb-1"
       >
         <p className="text-[9px] uppercase tracking-[0.3em] text-cyan-200/25 mb-3 text-center">Recommended For You</p>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -426,10 +436,7 @@ export default function CenterPanel() {
                 key={rec.id}
                 onClick={() => {
                   setInput(recommendationPrompts[rec.id] || '');
-                  window.setTimeout(
-                    () => document.querySelector<HTMLInputElement>('input[placeholder="Type your thoughts..."]')?.focus(),
-                    0,
-                  );
+                  window.setTimeout(focusComposer, 0);
                 }}
                 whileHover={{ y: -5 }}
                 whileTap={{ scale: 0.97 }}

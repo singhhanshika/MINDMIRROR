@@ -67,7 +67,7 @@ export default function RightPanel() {
     : `The latest approximate signal is ${moodScore.toFixed(1)}/10 (${moodBand}).`;
 
   return (
-    <div className="h-full flex flex-col gap-4 py-1 pl-2 overflow-y-auto">
+    <div className="h-full min-h-0 flex flex-col gap-4 py-1 pl-2 pr-1 overflow-y-auto overscroll-contain">
       <motion.div
         initial={{ opacity: 0, y: -15 }}
         animate={{ opacity: 1, y: 0 }}
@@ -92,7 +92,7 @@ export default function RightPanel() {
         initial={{ opacity: 0, x: 20 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: 0.12 }}
-        className="glass-panel rounded-[28px] px-5 py-5"
+        className="glass-panel rounded-[28px] px-5 py-5 flex-shrink-0"
       >
         <p className="text-[9px] uppercase tracking-[0.3em] text-cyan-200/30">Emotional Overview</p>
         <p className={`text-[10px] mt-1 mb-4 font-light ${crisisFlag ? 'text-rose-300' : 'text-white/35'}`}>
@@ -136,7 +136,7 @@ export default function RightPanel() {
         initial={{ opacity: 0, x: 20 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: 0.2 }}
-        className="glass-card rounded-[28px] px-5 py-5"
+        className="glass-card rounded-[28px] px-5 py-5 flex-shrink-0"
       >
         <p className="text-[9px] uppercase tracking-[0.3em] text-cyan-200/30 mb-4">Signal Band</p>
         <div className="flex items-center justify-between">
@@ -169,7 +169,7 @@ export default function RightPanel() {
         initial={{ opacity: 0, x: 20 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: 0.28 }}
-        className="glass-card rounded-[28px] px-5 py-5"
+        className="glass-card rounded-[28px] px-5 py-5 flex-shrink-0"
       >
         <div className="flex items-center gap-2 mb-4">
           <Brain size={14} className="text-cyan-200/55" />
@@ -196,7 +196,7 @@ export default function RightPanel() {
         initial={{ opacity: 0, x: 20 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: 0.34 }}
-        className="glass-card rounded-[28px] px-5 py-5"
+        className="glass-card rounded-[28px] px-5 py-5 flex-shrink-0"
       >
         <div className="flex items-center gap-2">
           <Sparkles size={14} className="text-teal-200/60" />
